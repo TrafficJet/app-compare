@@ -11,6 +11,8 @@ const { title, description, canonicalUrl, noindex, ogImage, noWebAppSchema } = A
 const canon = canonicalUrl || Astro.url.href;
 const finalOgImage = ogImage || 'https://app-compare.com/og-default.png';
 const GA_ID = 'G-GGVRNDHQQH';
+// Second GA4 property: this site only (app-compare.com). The first one is shared by all sites.
+const GA_ID_SITE = 'G-JK6SBNX19X';
 const siteSchemaJson = JSON.stringify({"@context":"https://schema.org","@type":"WebSite","name":"AppCompare — Shopify App Comparison","url":"https://app-compare.com/","description":"Compare the best Shopify apps side by side. Reviews, pricing, features, and ratings.","potentialAction":{"@type":"SearchAction","target":"https://app-compare.com/?s={search_term_string}","query-input":"required name=search_term_string"}});
 const _path = new URL(canon).pathname;
 const breadcrumbJson = _path !== '/' ? JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"App Compare","item":"https://app-compare.com/"},{"@type":"ListItem","position":2,"name":title.split(' (')[0].split(' — ')[0].trim(),"item":canon}]}) : null;
@@ -104,11 +106,12 @@ const breadcrumbJson = _path !== '/' ? JSON.stringify({"@context":"https://schem
   </footer>
 
   <script defer src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
-  <script define:vars={{ GA_ID }}>
+  <script define:vars={{ GA_ID, GA_ID_SITE }}>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', GA_ID);
+    gtag('config', GA_ID_SITE);
   </script>
   <script is:inline>
     (function() {
